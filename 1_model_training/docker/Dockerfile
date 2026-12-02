@@ -28,6 +28,15 @@ RUN cp object_detection/packages/tf2/setup.py ./
 RUN sed -i 's/pillow/pillow==9.5/g' setup.py
 ENV PATH="/home/tensorflow/.local/bin:${PATH}"
 RUN python -m pip install -U pip
+
+RUN grep -rlE "\b(tuple|list|dict|set)\[" object_detection --include=*.py | while read -r f; do \
+      if grep -q '^from __future__ import' "$f"; then \
+        sed -i '0,/^from __future__ import/s//from __future__ import annotations\nfrom __future__ import/' "$f"; \
+      else \
+        sed -i '1i from __future__ import annotations' "$f"; \
+      fi; \
+    done
+
 RUN python -m pip install .
 
 ENV TF_CPP_MIN_LOG_LEVEL 3
