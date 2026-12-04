@@ -1,5 +1,7 @@
 # Udacity Self Driving Cars - Object Detection 
 
+![Demo](./data/output.gif)
+
 This is solution of Project #1 in Self Driving Cars program.
 
 This project aims to build object detection models to detect and classify objects using data from [Waymo dataset](https://waymo.com).
